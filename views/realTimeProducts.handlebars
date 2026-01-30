@@ -1,0 +1,28 @@
+<h1>Real Time Products</h1>
+
+<form id="createForm">
+  <input name="title" placeholder="title" required />
+  <input name="description" placeholder="description" required />
+  <input name="code" placeholder="code" required />
+  <input name="price" type="number" placeholder="price" required />
+  <input name="stock" type="number" placeholder="stock" required />
+  <input name="category" placeholder="category" required />
+  <input name="thumbnail" placeholder="thumbnail (opcional)" />
+  <button type="submit">Crear</button>
+</form>
+
+<hr />
+
+<ul id="productsList">
+  {{#each products}}
+    <li data-id="{{this.id}}">
+      <strong>{{this.title}}</strong> - ${{this.price}} - stock: {{this.stock}}
+      <button class="deleteBtn" data-id="{{this.id}}">Eliminar</button>
+    </li>
+  {{/each}}
+</ul>
+
+<p><a href="/">Volver a Home</a></p>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/js/realtime.js"></script>

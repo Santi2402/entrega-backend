@@ -1,0 +1,11 @@
+<h1>Home - Productos</h1>
+
+<ul>
+  {{#each products}}
+    <li>
+      <strong>{{this.title}}</strong> - ${{this.price}} - stock: {{this.stock}}
+    </li>
+  {{/each}}
+</ul>
+
+<p><a href="/realtimeproducts">Ir a Real Time</a></p>

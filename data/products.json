@@ -22,13 +22,26 @@
     ]
   },
   {
-    "id": 3,
-    "title": "Mouse gamer",
-    "description": "RGB",
-    "code": "MOU-001",
-    "price": 50,
+    "id": 4,
+    "title": "Auriculares inalámbricos",
+    "description": "Auriculares bluetooth con cancelación de ruido",
+    "code": "AUD-002",
+    "price": 120,
     "status": true,
     "stock": 15,
+    "category": "audio",
+    "thumbnails": [
+      "img/auriculares.png"
+    ]
+  },
+  {
+    "id": 5,
+    "title": "Mouse gamer",
+    "description": "Mouse gamer RGB con 6 botones programables",
+    "code": "MOU-001",
+    "price": 45,
+    "status": true,
+    "stock": 20,
     "category": "perifericos",
     "thumbnails": [
       "img/mouse.png"
