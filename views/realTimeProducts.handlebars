@@ -1,28 +1,81 @@
-<h1>Real Time Products</h1>
+<div class="container">
+    <div class="header">
+        <div>
+            <h1 class="h1">Real Time Products</h1>
+            <p class="sub">Crear/eliminar y ver la lista actualizarse en tiempo real.</p>
+        </div>
+        <a class="badge" href="/">← Home</a>
+    </div>
 
-<form id="createForm">
-  <input name="title" placeholder="title" required />
-  <input name="description" placeholder="description" required />
-  <input name="code" placeholder="code" required />
-  <input name="price" type="number" placeholder="price" required />
-  <input name="stock" type="number" placeholder="stock" required />
-  <input name="category" placeholder="category" required />
-  <input name="thumbnail" placeholder="thumbnail (opcional)" />
-  <button type="submit">Crear</button>
-</form>
+    <div class="card">
+        <form id="createForm">
+            <div class="grid">
+                <div class="field">
+                    <label>Title</label>
+                    <input name="title" placeholder="Teclado mecánico" required />
+                </div>
 
-<hr />
+                <div class="field">
+                    <label>Code (único)</label>
+                    <input name="code" placeholder="TEC-003" required />
+                </div>
 
-<ul id="productsList">
-  {{#each products}}
-    <li data-id="{{this.id}}">
-      <strong>{{this.title}}</strong> - ${{this.price}} - stock: {{this.stock}}
-      <button class="deleteBtn" data-id="{{this.id}}">Eliminar</button>
-    </li>
-  {{/each}}
-</ul>
+                <div class="field">
+                    <label>Description</label>
+                    <input name="description" placeholder="Switch blue..." required />
+                </div>
 
-<p><a href="/">Volver a Home</a></p>
+                <div class="field">
+                    <label>Category</label>
+                    <input name="category" placeholder="perifericos" required />
+                </div>
+
+                <div class="field">
+                    <label>Price</label>
+                    <input name="price" type="number" placeholder="120" required />
+                </div>
+
+                <div class="field">
+                    <label>Stock</label>
+                    <input name="stock" type="number" placeholder="10" required />
+                </div>
+
+                <div class="field" style="grid-column: 1 / -1;">
+                    <label>Thumbnail (opcional)</label>
+                    <input name="thumbnail" placeholder="img/teclado.png" />
+                </div>
+            </div>
+
+            <div class="actions">
+                <button class="btn btn-primary" type="submit">Crear producto</button>
+            </div>
+        </form>
+    </div>
+
+    <div style="height:14px"></div>
+
+    <div class="card">
+        <ul class="list" id="productsList">
+            {{#each products}}
+            <li class="item" data-id="{{this.id}}">
+                <div class="item-left">
+                    <div class="item-title">{{this.title}}</div>
+                    <div class="item-meta">
+                        <span class="pill">${{this.price}}</span>
+                        <span class="pill">stock {{this.stock}}</span>
+                        <span class="pill">{{this.category}}</span>
+                        <span class="pill">ID {{this.id}}</span>
+                    </div>
+                </div>
+                <button class="btn btn-danger deleteBtn" data-id="{{this.id}}">Eliminar</button>
+            </li>
+            {{/each}}
+        </ul>
+
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
 
 <script src="/socket.io/socket.io.js"></script>
 <script src="/js/realtime.js"></script>

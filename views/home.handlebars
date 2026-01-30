@@ -1,11 +1,25 @@
-<h1>Home - Productos</h1>
+<div class="container">
+    <div class="header">
+        <div>
+            <h1 class="h1">Home</h1>
+            <p class="sub">Listado de productos cargados.</p>
+        </div>
+        <a class="badge" href="/realtimeproducts">⚡ Real Time</a>
+    </div>
 
-<ul>
-  {{#each products}}
-    <li>
-      <strong>{{this.title}}</strong> - ${{this.price}} - stock: {{this.stock}}
-    </li>
-  {{/each}}
-</ul>
-
-<p><a href="/realtimeproducts">Ir a Real Time</a></p>
+    <div class="card">
+        <ul class="list">
+            {{#each products}}
+            <li class="item">
+                <div class="item-left">
+                    <div class="item-title">{{this.title}}</div>
+                    <div class="item-meta">
+                        ${{this.price}} · stock {{this.stock}} · {{this.category}}
+                    </div>
+                </div>
+                <span class="badge">ID {{this.id}}</span>
+            </li>
+            {{/each}}
+        </ul>
+    </div>
+</div>
