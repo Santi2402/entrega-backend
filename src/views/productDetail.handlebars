@@ -1,0 +1,19 @@
+<h1>{{product.title}}</h1>
+
+<p><b>Descripción:</b> {{product.description}}</p>
+<p><b>Precio:</b> {{product.price}}</p>
+<p><b>Categoría:</b> {{product.category}}</p>
+<p><b>Stock:</b> {{product.stock}}</p>
+
+<hr />
+
+{{#if cartId}}
+  <form method="POST" action="/api/carts/{{cartId}}/products/{{product._id}}">
+    <button type="submit">Agregar al carrito</button>
+  </form>
+{{else}}
+  <p><b>Tip:</b> pasá un cid en la url para habilitar el botón:</p>
+  <code>/products/{{product._id}}?cid=TU_CART_ID</code>
+{{/if}}
+
+<a href="/products">Volver</a>

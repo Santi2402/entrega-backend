@@ -1,0 +1,26 @@
+<h1>Productos</h1>
+
+{{#each products}}
+  <div style="margin-bottom: 12px;">
+    <h3>{{this.title}}</h3>
+    <p>${{this.price}}</p>
+    <p>{{this.category}}</p>
+
+    <a href="/products/{{this._id}}">Ver detalle</a>
+  </div>
+{{/each}}
+
+<hr />
+
+<div style="display:flex; gap:12px; align-items:center; margin-top:16px;">
+  {{#if prevLink}}
+    <a class="btn btn-primary" href="{{prevLink}}">⬅ Anterior</a>
+  {{/if}}
+
+  <span class="pill">Página {{page}} de {{totalPages}}</span>
+
+  {{#if nextLink}}
+    <a class="btn btn-primary" href="{{nextLink}}">Siguiente ➡</a>
+  {{/if}}
+</div>
+

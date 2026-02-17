@@ -57,17 +57,17 @@
     <div class="card">
         <ul class="list" id="productsList">
             {{#each products}}
-            <li class="item" data-id="{{this.id}}">
+            <li class="item" data-id="{{this._id}}">
                 <div class="item-left">
                     <div class="item-title">{{this.title}}</div>
                     <div class="item-meta">
                         <span class="pill">${{this.price}}</span>
                         <span class="pill">stock {{this.stock}}</span>
                         <span class="pill">{{this.category}}</span>
-                        <span class="pill">ID {{this.id}}</span>
+                        <span class="pill">ID {{this._id}}</span>
                     </div>
                 </div>
-                <button class="btn btn-danger deleteBtn" data-id="{{this.id}}">Eliminar</button>
+                <button class="btn btn-danger deleteBtn" data-id="{{this._id}}">Eliminar</button>
             </li>
             {{/each}}
         </ul>

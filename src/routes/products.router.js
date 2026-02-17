@@ -1,19 +1,38 @@
 import { Router } from "express";
-import path from "path";
-import ProductManager from "../managers/ProductManager.js";
+import ProductsMongo from "../dao/mongo/products.mongo.js";
 
 const router = Router();
-const manager = new ProductManager(path.resolve("data/products.json"));
+const manager = new ProductsMongo();
+
 
 // GET /api/products
 router.get("/", async (req, res) => {
   try {
-    const products = await manager.getProducts();
-    res.json({ status: "success", payload: products });
+    const result = await manager.getProducts(req.query);
+
+    const baseUrl = `${req.protocol}://${req.get("host")}${req.baseUrl}`;
+
+    res.json({
+      status: "success",
+      payload: result.docs,
+      totalPages: result.totalPages,
+      prevPage: result.prevPage,
+      nextPage: result.nextPage,
+      page: result.page,
+      hasPrevPage: result.hasPrevPage,
+      hasNextPage: result.hasNextPage,
+      prevLink: result.hasPrevPage
+        ? `${baseUrl}?page=${result.prevPage}`
+        : null,
+      nextLink: result.hasNextPage
+        ? `${baseUrl}?page=${result.nextPage}`
+        : null,
+    });
   } catch (error) {
     res.status(500).json({ status: "error", error: error.message });
   }
 });
+
 
 // GET /api/products/:pid
 router.get("/:pid", async (req, res) => {
@@ -29,7 +48,7 @@ router.get("/:pid", async (req, res) => {
 // POST /api/products
 router.post("/", async (req, res) => {
   try {
-    const created = await manager.addProduct(req.body);
+    const created = await manager.createProduct(req.body);
     res.status(201).json({ status: "success", payload: created });
   } catch (error) {
     res.status(400).json({ status: "error", error: error.message });
